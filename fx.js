@@ -115,3 +115,66 @@
   menu.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { set(b.dataset.acc); menu.classList.remove("open"); } });
   document.addEventListener("click", () => menu.classList.remove("open"));
 })();
+
+/* ===== Hospital showcase: turns the screenshot strips into one stylish viewer ===== */
+(function () {
+  const art = document.querySelector('.project-card[data-p="hospital"]');
+  const host = art && art.querySelector(".pf-shots");
+  if (!host) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const groups = [];
+  host.querySelectorAll(".shots-label").forEach((h) => {
+    const strip = h.nextElementSibling; if (!strip || !strip.classList.contains("shots")) return;
+    const items = [...strip.querySelectorAll(".shot")].map((b) => ({ src: b.querySelector("img").getAttribute("src"), cap: b.querySelector("span").textContent.trim() }));
+    groups.push({ label: h.textContent.replace(/^[^\w&]+/, "").trim(), items });
+  });
+  if (!groups.length) return;
+  const hint = (host.querySelector(".shots-hint") || {}).textContent || "";
+  const flat = []; groups.forEach((g, gi) => g.items.forEach((it) => flat.push({ ...it, gi, group: g.label })));
+  let cur = 0, timer = null; const T = 5000;
+
+  host.innerHTML = '<div class="sc">' +
+    '<div class="sc-tabs">' + groups.map((g, i) => '<button type="button" data-g="' + i + '">' + g.label + '</button>').join("") + '</div>' +
+    '<div class="sc-stage" id="scStage"><div class="sc-bar"><i></i><i></i><i></i><span id="scUrl"></span></div>' +
+    '<div class="sc-img" id="scImg"></div>' +
+    '<button class="sc-arrow sc-prev" type="button" aria-label="Previous">‹</button><button class="sc-arrow sc-next" type="button" aria-label="Next">›</button>' +
+    '<div class="sc-cap"><div><small id="scGroup"></small><b id="scTitle"></b></div><em id="scNo"></em></div>' +
+    '<div class="sc-prog"><i id="scProg"></i></div></div>' +
+    '<div class="sc-thumbs" id="scThumbs">' + flat.map((f, i) => '<button type="button" data-i="' + i + '" aria-label="' + f.cap + '"><img src="' + f.src + '" alt="" loading="lazy"></button>').join("") + '</div>' +
+    '<small class="sc-hint">Auto-playing · click a thumbnail or the big screen to zoom · ' + hint.replace(/^.*·\s*/, "") + '</small></div>';
+
+  const stage = host.querySelector("#scStage"), box = host.querySelector("#scImg"), prog = host.querySelector("#scProg");
+  const thumbs = host.querySelector("#scThumbs"), tabs = host.querySelectorAll(".sc-tabs button");
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  function show(i) {
+    cur = (i + flat.length) % flat.length; const f = flat[cur];
+    const img = new Image(); img.alt = f.cap + " screenshot";
+    img.onload = () => {
+      img.classList.toggle("tall", img.naturalHeight / img.naturalWidth > 0.78 && !reduce);
+      box.querySelectorAll("img").forEach((o) => { o.classList.remove("in"); setTimeout(() => o.remove(), 550); });
+      box.appendChild(img); requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add("in")));
+    };
+    img.src = f.src;
+    host.querySelector("#scTitle").textContent = f.cap;
+    host.querySelector("#scGroup").textContent = f.group;
+    host.querySelector("#scNo").textContent = String(cur + 1).padStart(2, "0") + " / " + String(flat.length).padStart(2, "0");
+    host.querySelector("#scUrl").textContent = "medicare-hms.local/" + slug(f.cap);
+    tabs.forEach((t) => t.classList.toggle("on", +t.dataset.g === f.gi));
+    thumbs.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === cur));
+    const tb = thumbs.children[cur]; if (tb) thumbs.scrollTo({ left: tb.offsetLeft - thumbs.clientWidth / 2 + tb.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
+    prog.classList.remove("run"); void prog.offsetWidth; if (!reduce) prog.classList.add("run");
+  }
+  function play() { stop(); if (reduce) return; timer = setInterval(() => show(cur + 1), T); }
+  function stop() { clearInterval(timer); timer = null; }
+
+  tabs.forEach((t) => t.addEventListener("click", () => { show(flat.findIndex((f) => f.gi === +t.dataset.g)); play(); }));
+  thumbs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { show(+b.dataset.i); play(); } });
+  host.querySelector(".sc-prev").addEventListener("click", (e) => { e.stopPropagation(); show(cur - 1); play(); });
+  host.querySelector(".sc-next").addEventListener("click", (e) => { e.stopPropagation(); show(cur + 1); play(); });
+  stage.addEventListener("click", () => { const lb = document.getElementById("lightbox"), im = document.getElementById("lightboxImg"); if (lb && im) { im.src = flat[cur].src; lb.classList.add("open"); } });
+  stage.addEventListener("mouseenter", () => { stop(); stage.classList.add("paused"); });
+  stage.addEventListener("mouseleave", () => { stage.classList.remove("paused"); show(cur); play(); });
+  new IntersectionObserver((e) => { if (e[0].isIntersecting) { if (!timer) play(); } else stop(); }, { threshold: .3 }).observe(stage);
+  show(0);
+})();
