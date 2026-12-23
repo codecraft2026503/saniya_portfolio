@@ -1,0 +1,123 @@
+/* ===== FX layer for the classic design ===== */
+/* bring back particles + cursor glow that refine.css had hidden */
+#particles{display:block!important}
+.cursor-glow{display:block!important}
+@media(max-width:800px){.cursor-glow{display:none!important}}
+
+/* intro loader */
+.loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-in{text-align:center}
+.loader-ring{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;padding:4px;background:conic-gradient(var(--a1),var(--a2),var(--a1));animation:spin 1.2s linear infinite;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+.loader b{display:block;font-size:1.6rem;letter-spacing:.04em;animation:fadeUp .7s both}
+.loader small{display:block;margin-top:4px;color:var(--muted);letter-spacing:.3em;font-size:.7rem}
+
+/* hero: monogram instead of photo */
+.hero-visual{min-height:380px;align-items:center}
+.monogram{position:relative;width:250px;height:250px;border-radius:50%;padding:5px;
+  background:conic-gradient(from var(--ang,0deg),var(--a1),var(--a2),var(--a1));animation:borderSpin 6s linear infinite,floaty 5s ease-in-out infinite;
+  box-shadow:0 0 70px rgba(124,92,255,.45),0 0 120px rgba(0,212,200,.2)}
+.monogram span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg-alt);
+  font-size:5.2rem;font-weight:800;letter-spacing:-.04em;
+  background-image:linear-gradient(120deg,var(--a1),var(--a2),var(--a1));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 5s linear infinite;
+  background-color:var(--bg-alt)}
+/* the span above would clip its own background; draw the disc with a pseudo instead */
+.monogram{isolation:isolate}
+.monogram::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg-alt);z-index:-1}
+.monogram span{background-color:transparent}
+.orb{position:absolute;inset:0;margin:auto;width:330px;height:330px;animation:spin 12s linear infinite;pointer-events:none}
+.orb i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--a2);box-shadow:0 0 16px 3px var(--a2)}
+.orb2{width:370px;height:370px;animation:spin 20s linear infinite reverse}
+.orb2 i{background:var(--a1);box-shadow:0 0 16px 3px var(--a1);top:auto;bottom:-6px}
+.c4{top:40%;right:-2%;animation-delay:.5s}
+.c5{top:2%;left:6%;animation-delay:1.5s}
+@media(max-width:800px){
+  .hero-visual{min-height:310px}
+  .monogram{width:190px;height:190px}.monogram span{font-size:3.8rem}
+  .orb{width:250px;height:250px}.orb2{width:280px;height:280px}
+  .c4{right:2%}.c5{left:0}
+}
+
+/* tech marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--border);background:var(--alt-soft,transparent);padding:14px 0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:slide 32s linear infinite}
+.marquee span{font-weight:700;letter-spacing:.14em;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.marquee span::after{content:"✦";margin-left:44px;color:var(--a2)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* aurora blobs drift */
+.blob1{animation:drift 16s ease-in-out infinite alternate}
+.blob2{animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(60px,-40px) scale(1.18)}}
+
+/* section title underline grows when it appears */
+.section-title.reveal::after{width:0;transition:width .9s .3s cubic-bezier(.2,.8,.2,1)}
+.section-title.reveal.visible::after{width:64px}
+
+/* hero name letter wave */
+.ch{display:inline-block;transition:transform .25s,color .25s}
+.ch:hover{transform:translateY(-10px) rotate(-6deg);color:var(--a2)}
+
+/* custom cursor ring */
+.cur-ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--a2);border-radius:50%;pointer-events:none;z-index:9998;
+  transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s;opacity:0}
+.cur-ring.show{opacity:.8}
+.cur-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(124,92,255,.14);border-color:var(--a1)}
+@media(hover:none){.cur-ring{display:none}}
+
+/* tilt cards */
+.tilt-on{transform-style:preserve-3d}
+.tilt-on.moving{transition:transform .06s linear,border-color .25s,box-shadow .25s!important}
+
+/* confetti canvas */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9997}
+
+@media (prefers-reduced-motion:reduce){
+  .loader,.cur-ring,#confetti{display:none}
+  .marquee .track,.orb,.blob1,.blob2,.monogram{animation:none!important}
+}
+
+/* tablet fixes: keep everything inside the screen */
+.hero{overflow-x:clip}
+@media(max-width:1000px){.nav-links{gap:14px}.nav-links a{font-size:.82rem}}
+@media(max-width:900px) and (min-width:801px){.nav-links{gap:9px}.nav-links a{font-size:.74rem}.logo{font-size:1.25rem}.navbar{padding-inline:4%}}
+
+/* ===== colour styles (palette button) ===== */
+:root[data-accent="sunset"]{--a1:#ff6b6b;--a2:#ffb86b;--acc-rgb:255,107,107}
+:root[data-accent="neon"]{--a1:#22c55e;--a2:#a3e635;--acc-rgb:34,197,94}
+:root[data-accent="ocean"]{--a1:#2563eb;--a2:#22d3ee;--acc-rgb:37,99,235}
+:root[data-accent="rose"]{--a1:#ec4899;--a2:#a78bfa;--acc-rgb:236,72,153}
+:root{--acc-rgb:124,92,255}
+.btn{box-shadow:0 8px 22px rgba(var(--acc-rgb),.35)}
+.tags span,.t-cert{background:rgba(var(--acc-rgb),.12)}
+.cursor-glow{background:radial-gradient(circle,rgba(var(--acc-rgb),.16),transparent 70%)}
+.monogram{box-shadow:0 0 70px rgba(var(--acc-rgb),.45),0 0 120px rgba(var(--acc-rgb),.18)}
+.spot::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(var(--acc-rgb),.16),transparent 65%)}
+.cur-ring.big{background:rgba(var(--acc-rgb),.14)}
+.project-card .p-icon,.c-badge{background:linear-gradient(135deg,rgba(var(--acc-rgb),.3),rgba(var(--acc-rgb),.12))}
+.palette{position:relative}
+.pal-menu{position:absolute;top:48px;right:0;display:flex;gap:8px;padding:10px;border-radius:30px;background:var(--bg-alt);border:1px solid var(--border);box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(.96);transition:.2s;z-index:120}
+.pal-menu.open{opacity:1;visibility:visible;transform:none}
+.pal-menu button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;background:linear-gradient(135deg,var(--s1),var(--s2));transition:transform .2s}
+.pal-menu button:hover{transform:scale(1.2)}
+.pal-menu button.on{border-color:var(--text)}
+@media(max-width:800px){.pal-menu{right:-60px}}
+
+/* ===== attractive screenshot frames ===== */
+.shots-a .shot,.shots-t .shot{position:relative;padding-top:24px;background:linear-gradient(180deg,var(--card),transparent)}
+.shots-a .shot::before{content:"";position:absolute;top:9px;left:12px;width:7px;height:7px;border-radius:50%;background:#ff5f57;box-shadow:12px 0 #febc2e,24px 0 #28c840;z-index:2}
+.shots-a .shot::after{content:"";position:absolute;top:6px;left:50px;right:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.07)}
+.shots-m .shot{padding:10px 8px 6px;border-radius:26px}
+.shots-m .shot img{border-radius:18px;border:3px solid rgba(255,255,255,.18);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.shot{transition:transform .25s,border-color .25s,box-shadow .25s}
+.shot:hover{box-shadow:0 14px 34px rgba(var(--acc-rgb),.28)}
+.shots{padding:6px 4px 12px}
+.shots::-webkit-scrollbar{height:6px}.shots::-webkit-scrollbar-thumb{background:var(--a1);border-radius:6px}
+
+/* Hospital card keeps its own look (no browser-frame styling) */
+.project-card[data-p="hospital"] .shots-a .shot{padding-top:6px;background:var(--card)}
+.project-card[data-p="hospital"] .shots-a .shot::before,.project-card[data-p="hospital"] .shots-a .shot::after{display:none}

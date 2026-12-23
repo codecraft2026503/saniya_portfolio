@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saniya Pathan - Python, Data Analysis, Machine Learning and Cloud. B.Tech CSE student portfolio.">
+  <title>Saniya Pathan | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refine.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="fx.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>👩‍💻</text></svg>">
+</head>
+<body>
+
+  <div class="progress" id="progress"></div>
+  <canvas id="particles"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">Saniya<span>.</span></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certs">Certifications</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <div class="palette" id="palette"><button class="icon-btn" id="palBtn" aria-label="Change colours" title="Change colours">🎨</button><div class="pal-menu" id="palMenu"><button data-acc="violet" style="--s1:#7c5cff;--s2:#00d4c8" title="Violet Teal"></button><button data-acc="sunset" style="--s1:#ff6b6b;--s2:#ffb86b" title="Sunset"></button><button data-acc="neon" style="--s1:#22c55e;--s2:#a3e635" title="Neon Green"></button><button data-acc="ocean" style="--s1:#2563eb;--s2:#22d3ee" title="Ocean"></button><button data-acc="rose" style="--s1:#ec4899;--s2:#a78bfa" title="Rose"></button></div></div>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-text reveal">
+      <p class="hello">👋 Hello, I'm</p>
+      <h1>Saniya <span class="grad">Pathan</span></h1>
+      <h2>I'm a <span id="typed" class="typed"></span><span class="cursor">|</span></h2>
+      <p class="tagline">
+        B.Tech Computer Science student who learns by building:
+        <strong>build, break, fix, repeat.</strong>
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn">View My Work</a>
+        <a href="Saniya_Pathan_Resume.pdf" class="btn btn-outline" download>Download Resume</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="4">0</b><small>Projects Built</small></div>
+        <div class="stat"><b data-count="5">0</b><small>Certifications</small></div>
+        <div class="stat"><b data-count="2.5">0</b><small>Months Internship</small></div>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/codecraft2026503" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/saniya-pathan-b85160434" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:saniyapathan6416@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="orb"><i></i></div>
+      <div class="orb orb2"><i></i></div>
+      <div class="monogram"><span>SP</span></div>
+      <div class="float-chip c1">🐍 Python</div>
+      <div class="float-chip c2">📊 Pandas</div>
+      <div class="float-chip c3">☁️ Cloud</div>
+      <div class="float-chip c4">🤖 ML</div>
+      <div class="float-chip c5">⚡ AWS · Azure</div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><span>PYTHON</span><span>NUMPY</span><span>PANDAS</span><span>DATA ANALYSIS</span><span>MACHINE LEARNING</span><span>AWS</span><span>AZURE</span><span>HTML · CSS · JS</span><span>PHP</span><span>PYTHON</span><span>NUMPY</span><span>PANDAS</span><span>DATA ANALYSIS</span><span>MACHINE LEARNING</span><span>AWS</span><span>AZURE</span><span>HTML · CSS · JS</span><span>PHP</span></div></div>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <h2 class="section-title reveal">About <span class="grad">Me</span></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a Computer Science &amp; Engineering (B.Tech) student looking for an
+          internship or entry-level role in <strong>Python, Data Analysis,
+          Machine Learning or Cloud</strong>.
+        </p>
+        <p>
+          I completed a Data Analysis internship using Python, NumPy and Pandas and
+          earned a Certificate of Excellence in the coding challenge. I also hold
+          Microsoft Azure Fundamentals and Generative AI certifications, and I've
+          explored AWS cloud services along with responsive web design using
+          HTML &amp; CSS.
+        </p>
+        <p>
+          I've built projects across healthcare and queue management systems, and I
+          aim to contribute from day one.
+        </p>
+      </div>
+      <div class="about-cards reveal">
+        <div class="info-card">
+          <h3>🎓 Education</h3>
+          <p>B.Tech, Computer Science &amp; Engineering</p>
+          <small>Shree Santkrupa Institute of Engineering &amp; Technology, Ghogaon · DBATU</small>
+        </div>
+        <div class="info-card">
+          <h3>📍 Location</h3>
+          <p>Pune Division, Maharashtra, India</p>
+        </div>
+        <div class="info-card">
+          <h3>🎯 Looking for</h3>
+          <p>Internship / Fresher roles in Python, Data &amp; Cloud</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section alt">
+    <h2 class="section-title reveal">Technical <span class="grad">Skills</span></h2>
+    <div class="skills-grid">
+      <div class="skill-box reveal">
+        <h3>💻 Programming &amp; Data</h3>
+        <div class="tags"><span>C</span><span>Python</span><span>NumPy</span><span>Pandas</span><span>Data Analysis</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h3>🤖 Machine Learning &amp; AI</h3>
+        <div class="tags"><span>ML Fundamentals</span><span>Generative AI</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h3>☁️ Cloud</h3>
+        <div class="tags"><span>AWS</span><span>Microsoft Azure Fundamentals</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h3>🌐 Web Development</h3>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP Full Stack</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section">
+    <h2 class="section-title reveal">Internship &amp; <span class="grad">Experience</span></h2>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="date">Jun 2025 – Aug 2025</span>
+          <h3>Data Analysis Intern</h3>
+          <h4>Shri Software Solutions &amp; Training Center, Patan (Satara)</h4>
+          <ul>
+            <li>Completed a 2.5-month internship in Data Analysis using Python, NumPy &amp; Pandas.</li>
+            <li>Awarded a Certificate of Excellence for the Python, NumPy &amp; Pandas Coding Challenge.</li>
+          </ul>
+          <button class="t-cert" type="button" data-full="certs/internship.jpg">🎓 View Internship Certificate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section alt">
+    <h2 class="section-title reveal">My <span class="grad">Projects</span></h2>
+    <div class="projects">
+
+      <article class="project-card project-featured reveal">
+        <div class="pf-info">
+          <div class="p-icon">🚑</div>
+          <h3>Accident Emergency Response System (AERS)</h3>
+          <span class="p-tag">Mobile App · Admin Dashboard · AI Severity Prediction</span>
+          <p>An emergency response system where users raise accident alerts from a mobile app and admins monitor and manage the response from a dashboard.</p>
+          <ul>
+            <li>One-tap SOS and Voice SOS in English, Hindi and Marathi</li>
+            <li>AI severity prediction (Minor / Moderate / Severe) with a confidence score</li>
+            <li>Assigns nearest hospital and police station, and notifies emergency contacts</li>
+            <li>Ambulance request with map tracking (movement simulated for the demo)</li>
+            <li>Admin dashboard with live accident map, severity monitoring, hospital, police and ambulance management, and reports with CSV export</li>
+          </ul>
+          <a href="https://github.com/codecraft2026503/accident-emergency-response-system" target="_blank" rel="noopener" class="p-link">View on GitHub →</a>
+        </div>
+        <div class="pf-shots">
+          <h4 class="shots-label">📱 Mobile App</h4>
+          <div class="shots shots-m">
+          <button class="shot" type="button"><img src="images/aers/m0-login.jpg" alt="AERS app login screen" loading="lazy"><span>Login</span></button>
+          <button class="shot" type="button"><img src="images/aers/m0b-register.jpg" alt="AERS app registration screen" loading="lazy"><span>Register</span></button>
+          <button class="shot" type="button"><img src="images/aers/m0c-profile.jpg" alt="AERS app profile with blood group" loading="lazy"><span>Profile</span></button>
+          <button class="shot" type="button"><img src="images/aers/m1-home.jpg" alt="AERS app home screen with SOS button" loading="lazy"><span>Home &amp; SOS</span></button>
+          <button class="shot" type="button"><img src="images/aers/m2-voice-sos.jpg" alt="AERS Voice SOS screen" loading="lazy"><span>Voice SOS</span></button>
+          <button class="shot" type="button"><img src="images/aers/m6-sos-alert.jpg" alt="AERS SOS alert confirmation" loading="lazy"><span>SOS Alert Sent</span></button>
+          <button class="shot" type="button"><img src="images/aers/m3-severity.jpg" alt="AERS AI severity prediction result" loading="lazy"><span>AI Severity</span></button>
+          <button class="shot" type="button"><img src="images/aers/m4-tracking.jpg" alt="AERS ambulance tracking map" loading="lazy"><span>Ambulance Tracking</span></button>
+          <button class="shot" type="button"><img src="images/aers/m5-history.jpg" alt="AERS accident history list" loading="lazy"><span>Accident History</span></button>
+          </div>
+          <h4 class="shots-label">🖥️ Admin Dashboard</h4>
+          <div class="shots shots-a">
+          <button class="shot" type="button"><img src="images/aers/a0-login.jpg" alt="AERS admin login" loading="lazy"><span>Admin Login</span></button>
+          <button class="shot" type="button"><img src="images/aers/a1-dashboard.jpg" alt="AERS admin dashboard" loading="lazy"><span>Dashboard</span></button>
+          <button class="shot" type="button"><img src="images/aers/a2-live-map.jpg" alt="AERS admin live accident map" loading="lazy"><span>Live Accident Map</span></button>
+          <button class="shot" type="button"><img src="images/aers/a3-severity.jpg" alt="AERS admin severity monitoring" loading="lazy"><span>Severity Monitoring</span></button>
+          <button class="shot" type="button"><img src="images/aers/a4-reports.jpg" alt="AERS admin reports and analytics" loading="lazy"><span>Reports &amp; Analytics</span></button>
+          <button class="shot" type="button"><img src="images/aers/a6-users.jpg" alt="AERS admin user management" loading="lazy"><span>User Management</span></button>
+          <button class="shot" type="button"><img src="images/aers/a5-history.jpg" alt="AERS admin accident history table" loading="lazy"><span>Accident History</span></button>
+          </div>
+          <small class="shots-hint">Tap a screenshot to zoom</small>
+        </div>
+      </article>
+
+      <article class="project-card project-featured reveal">
+        <div class="pf-info">
+          <div class="p-icon">🧾</div>
+          <h3>Online Ration Queue System</h3>
+          <span class="p-tag">PHP · MySQL · HTML, CSS, JavaScript · Team Mini Project</span>
+          <p>Built under faculty guidance to manage ration distribution queues efficiently.</p>
+          <ul>
+            <li>Online system for managing distribution queues</li>
+            <li>Helps organize and manage users in the queue</li>
+            <li>Reduces problems of traditional queue management</li>
+          </ul>
+          <a href="https://github.com/codecraft2026503" target="_blank" rel="noopener" class="p-link">View on GitHub →</a>
+        </div>
+        <div class="pf-shots">
+          <h4 class="shots-label">👤 User Side</h4>
+          <div class="shots shots-a">
+            <button class="shot" type="button"><img src="images/rq/rq1-landing.jpg" alt="Online Ration Queue landing page" loading="lazy"><span>Landing Page</span></button>
+            <button class="shot" type="button"><img src="images/rq/rq2-register.jpg" alt="Online Ration Queue registration page" loading="lazy"><span>Register</span></button>
+            <button class="shot" type="button"><img src="images/rq/rq3-login.jpg" alt="Online Ration Queue login page" loading="lazy"><span>Login</span></button>
+            <button class="shot" type="button"><img src="images/rq/rq4-dashboard.jpg" alt="Online Ration Queue user dashboard" loading="lazy"><span>Dashboard</span></button>
+            <button class="shot" type="button"><img src="images/rq/rq5-history.jpg" alt="Online Ration Queue token history" loading="lazy"><span>Token History</span></button>
+            <button class="shot" type="button"><img src="images/rq/rq6-complaint.jpg" alt="Online Ration Queue complaint form" loading="lazy"><span>Complaint</span></button>
+            <button class="shot" type="button"><img src="images/rq/rq7-notifications.jpg" alt="Online Ration Queue notifications" loading="lazy"><span>Notifications</span></button>
+            <button class="shot" type="button"><img src="images/rq/rq8-profile.jpg" alt="Online Ration Queue profile page" loading="lazy"><span>Profile</span></button>
+          </div>
+          <h4 class="shots-label">🛠️ Admin &amp; Database</h4>
+          <div class="shots shots-a">
+            <button class="shot" type="button"><img src="images/rq/rq9-admin.jpg" alt="Online Ration Queue admin panel for stock and tokens" loading="lazy"><span>Admin Panel</span></button>
+            <button class="shot" type="button"><img src="images/rq/rq10-database.jpg" alt="phpMyAdmin view of the ration queue database" loading="lazy"><span>Database</span></button>
+          </div>
+          <small class="shots-hint">Tap a screenshot to zoom</small>
+        </div>
+      </article>
+
+      <article data-p="hospital" class="project-card project-featured reveal">
+        <div class="pf-info">
+          <div class="p-icon">🏥</div>
+          <h3>Hospital Management System (MediCare HMS)</h3>
+          <span class="p-tag">PHP · MySQL · Bootstrap · Healthcare Management System</span>
+          <p>Manages patient information and supports monitoring of BP and diabetes patients.</p>
+          <ul>
+            <li>Patient registration with BP, sugar or both disease type</li>
+            <li>OPD and IPD (admissions, ward and bed) with a live OPD queue board</li>
+            <li>Pharmacy with stock alerts and a laboratory module with lab reports</li>
+            <li>Prescriptions, invoices, medical records and printable patient ID cards</li>
+            <li>Admin dashboard with charts, appointments, doctors and a dark mode</li>
+            <li>BP and diabetes awareness page in Marathi, with user login</li>
+          </ul>
+          <a href="https://github.com/codecraft2026503" target="_blank" rel="noopener" class="p-link">View on GitHub →</a>
+        </div>
+        <div class="pf-shots">
+                    <h4 class="shots-label">🔐 Overview</h4>
+          <div class="shots shots-a">
+            <button class="shot" type="button"><img src="images/hospital/mc-login.jpg" alt="MediCare HMS Login" loading="lazy"><span>Login</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-dashboard.jpg" alt="MediCare HMS Dashboard" loading="lazy"><span>Dashboard</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-dashboard-dark.jpg" alt="MediCare HMS Dark Mode" loading="lazy"><span>Dark Mode</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-queue-board.jpg" alt="MediCare HMS Live OPD Queue" loading="lazy"><span>Live OPD Queue</span></button>
+          </div>
+          <h4 class="shots-label">🏥 Departments</h4>
+          <div class="shots shots-a">
+            <button class="shot" type="button"><img src="images/hospital/mc-opd.jpg" alt="MediCare HMS OPD" loading="lazy"><span>OPD</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-ipd.jpg" alt="MediCare HMS IPD / Admissions" loading="lazy"><span>IPD / Admissions</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-pharmacy.jpg" alt="MediCare HMS Pharmacy" loading="lazy"><span>Pharmacy</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-laboratory.jpg" alt="MediCare HMS Laboratory" loading="lazy"><span>Laboratory</span></button>
+          </div>
+          <h4 class="shots-label">👥 Patients &amp; Doctors</h4>
+          <div class="shots shots-a">
+            <button class="shot" type="button"><img src="images/hospital/mc-patients.jpg" alt="MediCare HMS Patients" loading="lazy"><span>Patients</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-patient-profile.jpg" alt="MediCare HMS Patient Profile" loading="lazy"><span>Patient Profile</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-doctors.jpg" alt="MediCare HMS Doctors" loading="lazy"><span>Doctors</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-appointments.jpg" alt="MediCare HMS Appointments" loading="lazy"><span>Appointments</span></button>
+          </div>
+          <h4 class="shots-label">🧾 Documents</h4>
+          <div class="shots shots-a">
+            <button class="shot" type="button"><img src="images/hospital/mc-prescription.jpg" alt="MediCare HMS Prescription" loading="lazy"><span>Prescription</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-lab-report.jpg" alt="MediCare HMS Lab Report" loading="lazy"><span>Lab Report</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-invoice.jpg" alt="MediCare HMS Invoice" loading="lazy"><span>Invoice</span></button>
+            <button class="shot" type="button"><img src="images/hospital/mc-id-card.jpg" alt="MediCare HMS Patient ID Card" loading="lazy"><span>Patient ID Card</span></button>
+          </div>
+<h4 class="shots-label">🌐 Earlier version · Public Website</h4>
+          <div class="shots shots-a">
+            <button class="shot" type="button"><img src="images/hospital/h1-home.jpg" alt="Hospital Management System home page" loading="lazy"><span>Home</span></button>
+            <button class="shot" type="button"><img src="images/hospital/h2-health-info.jpg" alt="BP and diabetes information page" loading="lazy"><span>BP &amp; Sugar Info</span></button>
+            <button class="shot" type="button"><img src="images/hospital/h3-login.jpg" alt="User login page" loading="lazy"><span>User Login</span></button>
+          </div>
+          <h4 class="shots-label">🛠️ Earlier version · Admin Panel</h4>
+          <div class="shots shots-a">
+            <button class="shot" type="button"><img src="images/hospital/h4-admin-login.jpg" alt="Admin login page" loading="lazy"><span>Admin Login</span></button>
+            <button class="shot" type="button"><img src="images/hospital/h5-admin-dashboard.jpg" alt="Admin dashboard" loading="lazy"><span>Dashboard</span></button>
+            <button class="shot" type="button"><img src="images/hospital/h6-patients.jpg" alt="Manage patients page" loading="lazy"><span>Patients</span></button>
+            <button class="shot" type="button"><img src="images/hospital/h7-doctors.jpg" alt="Manage doctors page" loading="lazy"><span>Doctors</span></button>
+            <button class="shot" type="button"><img src="images/hospital/h8-appointments.jpg" alt="Manage appointments page" loading="lazy"><span>Appointments</span></button>
+            <button class="shot" type="button"><img src="images/hospital/h9-records.jpg" alt="Medical records page" loading="lazy"><span>Medical Records</span></button>
+          </div>
+                    <small class="shots-hint">Swipe and tap a screenshot to zoom · screenshots use sample data</small>
+        </div>
+      </article>
+
+      <article class="project-card project-featured reveal">
+        <div class="pf-info">
+          <div class="p-icon">✈️</div>
+          <h3>Travel World – Travel Website</h3>
+          <span class="p-tag">HTML · CSS · JavaScript</span>
+          <p>A travel website with information about destinations, packages, services and booking.</p>
+          <ul>
+            <li>Pages: Home, About, Packages, Services, Booking, Contact, Payment</li>
+            <li>Six destination packages with price and info page</li>
+            <li>Booking form with destination, travellers and dates, with JavaScript confirmation</li>
+            <li>Demo payment page (no real payment is made)</li>
+          </ul>
+          <a href="https://github.com/codecraft2026503" target="_blank" rel="noopener" class="p-link">View on GitHub →</a>
+        </div>
+        <div class="pf-shots">
+          <h4 class="shots-label">🌐 Website Pages</h4>
+          <div class="shots shots-a shots-t"><button class="shot" type="button"><img src="images/travel/t1-home.jpg" alt="Travel World home page" loading="lazy"><span>Home</span></button><button class="shot" type="button"><img src="images/travel/t2-packages.jpg" alt="Travel packages page" loading="lazy"><span>Packages</span></button><button class="shot" type="button"><img src="images/travel/t3-booking.jpg" alt="Booking form page" loading="lazy"><span>Booking</span></button><button class="shot" type="button"><img src="images/travel/t4-about.jpg" alt="About page" loading="lazy"><span>About</span></button><button class="shot" type="button"><img src="images/travel/t5-destinations.jpg" alt="Maharashtra tourism destinations page" loading="lazy"><span>Destinations</span></button><button class="shot" type="button"><img src="images/travel/t6-payment.jpg" alt="Demo payment page" loading="lazy"><span>Payment</span></button></div>
+          <small class="shots-hint">Tap a screenshot to zoom</small>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certs" class="section">
+    <h2 class="section-title reveal">Certi<span class="grad">fications</span></h2>
+    <p class="contact-sub reveal">Open the book and flip through my certificates. Click a certificate to view it in full size.</p>
+    <div class="book3d-wrap reveal" id="bookWrap" tabindex="0" aria-label="Certificate book. Use the buttons or arrow keys to turn pages.">
+      <div class="book3d closed" id="book3d">
+        <div class="back-cover"></div>
+        <div id="leaves"></div>
+      </div>
+    </div>
+    <div class="book-ctrl mono b3d-ctrl reveal">
+      <button id="bPrev">‹ PREV</button>
+      <span id="bCount">COVER</span>
+      <button id="bNext">NEXT ›</button>
+      <button id="bToggle" class="alt">OPEN BOOK</button>
+    </div>
+    <div class="flatcerts">
+    <div class="certs">
+      <div class="cert reveal">
+        <button class="cert-thumb" type="button" aria-label="View Azure Fundamentals certificate"><img src="certs/azure.jpg" alt="Azure Fundamentals certificate" loading="lazy"></button>
+        <div class="cert-info">
+          <h3>Azure Fundamentals</h3>
+          <p>Simplilearn SkillUP (Microsoft) · 30 July 2026</p>
+          <a class="cert-pdf" href="certs/azure.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+        </div>
+      </div>
+      <div class="cert reveal">
+        <button class="cert-thumb" type="button" aria-label="View Generative AI for Beginners certificate"><img src="certs/genai.jpg" alt="Generative AI for Beginners certificate" loading="lazy"></button>
+        <div class="cert-info">
+          <h3>Generative AI for Beginners</h3>
+          <p>Simplilearn SkillUP · 26 July 2026</p>
+          <a class="cert-pdf" href="certs/genai.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+        </div>
+      </div>
+      <div class="cert reveal">
+        <button class="cert-thumb" type="button" aria-label="View Virtual Ops: Tools, Techniques &amp; Tactics certificate"><img src="certs/virtual-ops.jpg" alt="Virtual Ops training certificate" loading="lazy"></button>
+        <div class="cert-info">
+          <h3>Virtual Ops: Tools, Techniques &amp; Tactics</h3>
+          <p>Prisms Infosystems Pvt. Ltd. · 27–31 Oct 2025 · 30 Hours</p>
+          <a class="cert-pdf" href="certs/virtual-ops.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+        </div>
+      </div>
+      <div class="cert reveal">
+        <button class="cert-thumb" type="button" aria-label="View PHP Full Stack Development Add-On Course certificate"><img src="certs/php.jpg" alt="PHP Full Stack add-on course certificate" loading="lazy"></button>
+        <div class="cert-info">
+          <h3>PHP Full Stack Development Add-On Course</h3>
+          <p>Shri Software Solutions &amp; Training Center · 27 Mar – 5 Apr 2025</p>
+          <a class="cert-pdf" href="certs/php.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+        </div>
+      </div>
+      <div class="cert reveal">
+        <button class="cert-thumb" type="button" aria-label="View Python, NumPy &amp; Pandas Coding Challenge certificate"><img src="certs/python-challenge.jpg" alt="Python, NumPy and Pandas Coding Challenge certificate of excellence" loading="lazy"></button>
+        <div class="cert-info">
+          <h3>Python, NumPy &amp; Pandas Coding Challenge</h3>
+          <p>Certificate of Excellence · Shri Software Solutions · 2025</p>
+          <a class="cert-pdf" href="certs/python-challenge.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="section alt">
+    <h2 class="section-title reveal">Achieve<span class="grad">ments</span></h2>
+    <p class="contact-sub reveal">Chess has strengthened my concentration, strategic planning and decision-making under pressure, qualities I bring to problem solving and debugging. Two-time runner-up at the DBATU Kolhapur Zonal Chess Tournament (2024 &amp; 2026).</p>
+
+    <div class="chess-intro reveal">
+      <div class="c-badge">♟️</div>
+      <div>
+        <h3>Runner-up · Kolhapur Zonal Chess Tournament 2026</h3>
+        <p class="ci-meta">DBATU Inter-College Competition · Hosted by Nanasaheb Mahadik College of Engineering, Peth · 2026</p>
+        <p>Represented Shree Santkrupa Institute of Engineering &amp; Technology in the DBATU inter-college zonal competition, securing the runner-up position among participating colleges of the Kolhapur zone and earning selection for the Inter-Zonal round.</p>
+      </div>
+    </div>
+
+    <div class="chess-intro reveal">
+      <div class="c-badge">♟️</div>
+      <div>
+        <h3>Runner-up · Kolhapur Zonal Chess Tournament 2024</h3>
+        <p class="ci-meta">DBATU Inter-College Competition · Hosted by Jaywant College of Engineering &amp; Polytechnic · October 2024</p>
+        <p>Represented Shree Santkrupa Institute of Engineering &amp; Technology in the DBATU inter-college zonal competition, securing the runner-up position among participating colleges of the Kolhapur zone and earning selection for the Inter-Zonal round.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo zoom (lightbox) -->
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <h2 class="section-title reveal">Get In <span class="grad">Touch</span></h2>
+    <p class="contact-sub reveal">Open to internships and fresher opportunities. Let's connect!</p>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="mailto:saniyapathan6416@gmail.com">
+        <span>✉️</span><h3>Email</h3><p>saniyapathan6416@gmail.com</p>
+      </a>
+      <a class="contact-card reveal" href="https://linkedin.com/in/saniya-pathan-b85160434" target="_blank" rel="noopener">
+        <span>💼</span><h3>LinkedIn</h3><p>saniya-pathan-b85160434</p>
+      </a>
+      <a class="contact-card reveal" href="https://github.com/codecraft2026503" target="_blank" rel="noopener">
+        <span>🐙</span><h3>GitHub</h3><p>codecraft2026503</p>
+      </a>
+      <a class="contact-card reveal" href="tel:+918605560353">
+        <span>📞</span><h3>Phone</h3><p>+91 86055 60353</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Saniya Pathan · Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <a href="#home" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+
+  <script src="script.js"></script>
+  <script src="book.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>

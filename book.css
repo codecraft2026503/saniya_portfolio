@@ -1,0 +1,82 @@
+/* ================= 3D certificate book ================= */
+.book3d-wrap{perspective:2600px;container-type:inline-size;width:min(980px,100%);margin:0 auto;padding:20px 0 40px;outline:none}
+.book3d{position:relative;width:100%;aspect-ratio:3/2;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,.05,.2,1)}
+.book3d.closed{transform:translateX(-25%)}
+.book3d.ended{transform:translateX(25%)}
+.book3d::after{content:"";position:absolute;left:8%;right:8%;bottom:-34px;height:30px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(124,92,255,.35),transparent 70%);filter:blur(10px);z-index:-1}
+.back-cover{position:absolute;top:-1.2%;bottom:-1.2%;left:50%;width:51%;border-radius:0 12px 12px 0;
+  background:linear-gradient(145deg,#1b1550,#0b0a26);box-shadow:6px 0 0 #cfd6ee,12px 0 0 #bcc5e6,0 30px 60px rgba(0,0,0,.6);transform:translateZ(-3px)}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform 1s cubic-bezier(.5,.05,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.front{border-radius:0 10px 10px 0}
+.face.back{transform:rotateY(180deg);border-radius:10px 0 0 10px}
+
+.paper{width:100%;height:100%;color:#1a1a1d;padding:5.2cqw 4.6cqw;display:flex;flex-direction:column;gap:1.2cqw;justify-content:center;
+  font-size:clamp(11px,1.4cqw,15px);line-height:1.55;position:relative}
+.face.front .paper{background:linear-gradient(90deg,#d9def2,#f4f6ff 9%,#f4f6ff);box-shadow:inset 22px 0 30px -18px rgba(0,0,0,.35)}
+.face.back .paper{background:linear-gradient(270deg,#d9def2,#eef1fb 9%,#eef1fb);box-shadow:inset -22px 0 30px -18px rgba(0,0,0,.35)}
+.paper .muted{color:#55555d}
+.paper .red{color:#5b3df0}
+.paper h3{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.9cqw,44px);line-height:1;color:#4a2fd6;letter-spacing:.02em}
+.paper .chips span{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.2);color:#444}
+.paper .btn.small{align-self:flex-start;margin-top:.6cqw}
+.paper .btn.ghost{color:#222;border-color:rgba(0,0,0,.3)}
+.pageno{position:absolute;bottom:2.4cqw;right:3.4cqw;color:#8a93b5;font-size:.7rem}
+.img-page{justify-content:center;align-items:center}
+.cert-frame{position:relative;display:block;width:100%;aspect-ratio:4/3;background:#fff;border:1px solid rgba(0,0,0,.18);
+  box-shadow:0 10px 26px rgba(0,0,0,.25),0 0 0 6px #fff,0 0 0 7px rgba(0,0,0,.1);cursor:zoom-in;overflow:hidden;padding:0;transform:rotate(-1deg)}
+.cert-frame .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:#8a93b5;font-size:.7rem;
+  background:repeating-linear-gradient(45deg,#f4f6ff,#f4f6ff 10px,#e9edfb 10px,#e9edfb 20px)}
+.cert-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .4s}
+.cert-frame:hover img{transform:scale(1.05)}
+.img-page .hint{color:#7c86a8;margin-top:3.2cqw;font-size:.66rem}
+.end-page{align-items:center;text-align:center}
+.end-page h3{font-size:clamp(34px,5.4cqw,64px)}
+
+.cover{position:relative;width:100%;height:100%;background:radial-gradient(circle at 30% 20%,#4a3bd0,#1d1660 55%,#0b0a26);color:#dfe6ff;
+  display:grid;place-items:center;text-align:center;box-shadow:inset 22px 0 34px -16px rgba(0,0,0,.7);overflow:hidden}
+.cover::before{content:"";position:absolute;inset:2.6cqw;border:1px solid rgba(223,230,255,.5);outline:1px solid rgba(223,230,255,.22);outline-offset:6px}
+.cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px)}
+.cover-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding:0 4cqw}
+.cover h3{font-family:var(--display);font-weight:800;font-size:clamp(26px,5.2cqw,64px);letter-spacing:.05em;line-height:.95;color:#dfe6ff;text-shadow:0 0 22px rgba(0,212,200,.45);white-space:nowrap;max-width:100%}
+.cover .mono{color:#a9b8f0;font-size:clamp(9px,1.1cqw,12px)}
+.seal{width:7cqw;height:7cqw;border-radius:50%;display:grid;place-items:center;font-size:3cqw;color:#5eead4;border:1px solid rgba(223,230,255,.6);
+  box-shadow:0 0 0 5px rgba(223,230,255,.1),0 0 30px rgba(0,212,200,.35);background:radial-gradient(circle,#2b1f8f,#120d4a)}
+.open-hint{margin-top:1cqw;padding:.9cqw 2cqw;border:1px solid rgba(223,230,255,.55);border-radius:30px;animation:hintPulse 2s infinite}
+@keyframes hintPulse{50%{background:rgba(223,230,255,.16)}}
+
+.b3d-ctrl{flex-wrap:wrap}
+.b3d-ctrl button:disabled{opacity:.35;cursor:not-allowed}
+.b3d-ctrl button.alt{background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.55)}
+.b3d-ctrl #bCount{min-width:90px;text-align:center}
+.flatcerts{display:none}
+@media(max-width:760px){
+  .book3d-wrap,.b3d-ctrl{display:none}
+  .flatcerts{display:grid}
+}
+
+/* only the face that is turned towards you may receive clicks */
+.leaf:not(.flipped) .face.back{pointer-events:none}
+
+/* ===== theme glue for the classic design ===== */
+.book3d-wrap{--display:"Plus Jakarta Sans","Poppins",sans-serif}
+.book3d-wrap .mono,.b3d-ctrl.mono{font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem}
+.book3d-wrap .chips{display:flex;flex-wrap:wrap;gap:6px}
+.book3d-wrap .chips span{padding:3px 10px;border:1px solid;border-radius:20px;font-size:.62rem}
+.book3d-wrap .btn.small{padding:8px 18px;font-size:.78rem}
+.paper .btn-outline{color:#222;border:2px solid rgba(0,0,0,.3)}
+.paper h3{font-size:clamp(17px,2.6cqw,30px);line-height:1.15;letter-spacing:-.01em}
+.cover h3{font-size:clamp(18px,3.8cqw,46px);letter-spacing:.1em;line-height:1.1}
+.end-page h3{font-size:clamp(22px,3.6cqw,44px)}
+.book-ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px}
+.book-ctrl button{padding:9px 20px;border-radius:30px;background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer;font:inherit;font-size:.78rem;letter-spacing:.06em;transition:.2s}
+.book-ctrl button:hover:not(:disabled){border-color:var(--a2);transform:translateY(-2px)}
+.book-ctrl .alt{background:linear-gradient(90deg,var(--a1),var(--a2));border-color:transparent;color:#fff}
+.book-ctrl span{color:var(--muted)}
+.leaf.flipped .face.front{pointer-events:none}
+
+/* portrait certificates (A4 style) fill the page height */
+.cert-frame.portrait{width:auto;height:44cqw;aspect-ratio:11/15;transform:rotate(-.6deg)}
